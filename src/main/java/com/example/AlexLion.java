@@ -4,8 +4,9 @@ import java.util.List;
 
 public class AlexLion extends Lion {
 
+    // Всегда передаем "Самец" и 0 котят в конструктор родителя
     public AlexLion(Predator predator) throws Exception {
-        super("Самец", predator);
+        super("Самец", predator, 0);
     }
 
     @Override
@@ -14,11 +15,7 @@ public class AlexLion extends Lion {
     }
 
     public List<String> getFriends() {
-        return List.of(
-                "Марти",
-                "Глория",
-                "Мелман"
-        );
+        return List.of("Марти", "Глория", "Мелман");
     }
 
     public String getPlaceOfLiving() {

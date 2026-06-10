@@ -3,12 +3,9 @@ package com.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -16,33 +13,25 @@ import static org.mockito.Mockito.when;
 public class CatTest {
 
     @Mock
-    private Feline feline;
+    private Predator predator; // Мокаем чистый интерфейс
 
     private Cat cat;
 
     @BeforeEach
     public void init() {
-        cat = new Cat(feline);
+        cat = new Cat(predator);
     }
 
     @Test
     public void getSoundReturnsMeow() {
-
-        String actual = cat.getSound();
-
-        assertEquals("Мяу", actual);
+        assertEquals("Мяу", cat.getSound());
     }
 
     @Test
     public void getFoodReturnsPredatorFood() throws Exception {
+        List<String> food = List.of("Животные", "Птицы", "Рыба");
+        when(predator.eatMeat()).thenReturn(food);
 
-        List<String> food =
-                List.of("Животные", "Птицы", "Рыба");
-
-        when(feline.eatMeat()).thenReturn(food);
-
-        List<String> actual = cat.getFood();
-
-        assertEquals(food, actual);
+        assertEquals(food, cat.getFood());
     }
 }

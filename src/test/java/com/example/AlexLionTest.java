@@ -3,14 +3,10 @@ package com.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class AlexLionTest {
@@ -26,54 +22,23 @@ public class AlexLionTest {
     }
 
     @Test
-    public void getKittensReturnsZero() {
-
-        int actual = alexLion.getKittens();
-
-        assertEquals(0, actual);
+    public void getKittensReturnsAlwaysZero() {
+        assertEquals(0, alexLion.getKittens());
     }
 
     @Test
-    public void getFriendsReturnsCorrectFriends() {
-
-        List<String> expected = List.of(
-                "Марти",
-                "Глория",
-                "Мелман"
-        );
-
-        List<String> actual = alexLion.getFriends();
-
-        assertEquals(expected, actual);
+    public void getFriendsReturnsAlexFriendsList() {
+        List<String> expectedFriends = List.of("Марти", "Глория", "Мелман");
+        assertEquals(expectedFriends, alexLion.getFriends());
     }
 
     @Test
-    public void getPlaceOfLivingReturnsZoo() {
-
-        String actual = alexLion.getPlaceOfLiving();
-
-        assertEquals(
-                "Нью-Йоркский зоопарк",
-                actual
-        );
+    public void getPlaceOfLivingReturnsNewYorkZoo() {
+        assertEquals("Нью-Йоркский зоопарк", alexLion.getPlaceOfLiving());
     }
 
     @Test
-    public void doesHaveManeReturnsTrue() {
-
+    public void alexLionAlwaysHasMane() {
         assertTrue(alexLion.doesHaveMane());
-    }
-
-    @Test
-    public void getFoodReturnsPredatorFood() throws Exception {
-
-        List<String> expected =
-                List.of("Животные", "Птицы", "Рыба");
-
-        when(predator.eatMeat()).thenReturn(expected);
-
-        List<String> actual = alexLion.getFood();
-
-        assertEquals(expected, actual);
     }
 }

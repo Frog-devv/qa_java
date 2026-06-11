@@ -1,25 +1,34 @@
 package com.example;
 
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.Mockito;
+import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@ExtendWith(MockitoExtension.class)
 public class LionParameterizedTest {
 
-    @Mock
-    private Predator predator;
+
+
+
+    public static Stream<Object[]> getTestData() {
+        return Stream.of(
+                new Object[]{"Самец", true},
+                new Object[]{"Самка", false}
+        );
+    }
 
     @ParameterizedTest
-    @CsvSource({
-            "Самец, true",
-            "Самка, false"
-    })
-    public void doesHaveManeDependsOnSex(String sex, boolean expectedHasMane) throws Exception {
-        Lion lion = new Lion(sex, predator, 1);
-        assertEquals(expectedHasMane, lion.doesHaveMane());
+    @MethodSource("getTestData")
+    public void shouldCheckHasMane(String sex, boolean expectedHasMane) throws Exception {
+
+        Feline feline = Mockito.mock(Feline.class);
+
+
+        Lion lion = new Lion(sex, feline);
+
+        boolean actualHasMane = lion.doesHaveMane();
+
+        assertEquals(expectedHasMane, actualHasMane);
     }
 }

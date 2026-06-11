@@ -12,13 +12,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class AlexLionTest {
 
     @Mock
-    private Predator predator;
+    private Feline feline;
 
     private AlexLion alexLion;
 
     @BeforeEach
     public void setUp() throws Exception {
-        alexLion = new AlexLion(predator);
+
+        alexLion = new AlexLion(feline);
     }
 
     @Test
@@ -28,6 +29,7 @@ public class AlexLionTest {
 
     @Test
     public void getFriendsReturnsAlexFriendsList() {
+
         List<String> expectedFriends = List.of("Марти", "Глория", "Мелман");
         assertEquals(expectedFriends, alexLion.getFriends());
     }

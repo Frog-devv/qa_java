@@ -4,10 +4,12 @@ import java.util.List;
 
 public class AlexLion extends Lion {
 
-    // Всегда передаем "Самец" и 0 котят в конструктор родителя
-    public AlexLion(Predator predator) throws Exception {
-        super("Самец", predator, 0);
+
+    public AlexLion(Feline feline) throws Exception {
+
+        super("Самец", feline);
     }
+
 
     @Override
     public int getKittens() {
@@ -22,3 +24,4 @@ public class AlexLion extends Lion {
         return "Нью-Йоркский зоопарк";
     }
 }
+

@@ -4,14 +4,12 @@ import java.util.List;
 
 public class Lion {
 
-    private final Predator predator;
+    private final Feline feline;
     private final boolean hasMane;
-    private final int kittensCount; // Храним количество котят прямо здесь
 
 
-    public Lion(String sex, Predator predator, int kittensCount) throws Exception {
-        this.predator = predator;
-        this.kittensCount = kittensCount;
+    public Lion(String sex, Feline feline) throws Exception {
+        this.feline = feline;
 
         if ("Самец".equals(sex)) {
             hasMane = true;
@@ -22,15 +20,17 @@ public class Lion {
         }
     }
 
+
     public int getKittens() {
-        return kittensCount;
+        return feline.getKittens();
     }
 
     public boolean doesHaveMane() {
         return hasMane;
     }
 
+
     public List<String> getFood() throws Exception {
-        return predator.eatMeat();
+        return feline.getFood("Хищник");
     }
 }
